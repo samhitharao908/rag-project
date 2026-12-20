@@ -1,6 +1,7 @@
 import os
 
 import fitz
+
 from config import RAW_DATA_DIR
 
 
@@ -17,11 +18,13 @@ def load_pdfs(data_dir=RAW_DATA_DIR):
                 text = page.get_text().strip()
                 if not text:
                     continue
-                docs.append({
-                    "source": file,
-                    "page": page_num,
-                    "text": text,
-                })
+                docs.append(
+                    {
+                        "source": file,
+                        "page": page_num,
+                        "text": text,
+                    }
+                )
     return docs
 
 
