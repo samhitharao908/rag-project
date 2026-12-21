@@ -22,7 +22,7 @@ def embed_chunks(chunks, model_name=EMBEDDING_MODEL):
     """Embed records produced by chunk.chunk_documents."""
     texts = [chunk["text"] for chunk in chunks]
     vectors = embed_texts(texts, model_name=model_name)
-    if len(embeddings) != len(chunks):
+    if len(vectors) != len(chunks):
         raise RuntimeError("embedding count does not match chunk count")
     return vectors
 
