@@ -42,12 +42,14 @@ def chunk_documents(docs, chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP):
     for doc in docs:
         pieces = chunk_text(doc["text"], chunk_size, chunk_overlap)
         for index, piece in enumerate(pieces):
-            chunks.append({
-                "source": doc["source"],
-                "page": doc["page"],
-                "chunk_index": index,
-                "text": piece,
-            })
+            chunks.append(
+                {
+                    "source": doc["source"],
+                    "page": doc["page"],
+                    "chunk_index": index,
+                    "text": piece,
+                }
+            )
     return chunks
 
 
